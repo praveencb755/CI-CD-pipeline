@@ -1,0 +1,17 @@
+name: CI- CD Pipeline
+on:
+  push:
+      branches: { main }
+jobs:
+  builds-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-versions: '3.14'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run Tests
+        run: pytest
